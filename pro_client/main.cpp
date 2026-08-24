@@ -2,7 +2,7 @@
 
 #include <QApplication>
 #include "mySql.h"
-
+//你好，我是客户端
 //服务器端口只负责存储数据
 
 int main(int argc, char *argv[])

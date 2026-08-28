@@ -1,11 +1,11 @@
-#include "mainwindow.h"
+ï»¿#include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QHostAddress>
 #include <QPushButton>
 
 #include "logpage.h"
 
-// ==================== ¹¹Ôìº¯Êı£º³õÊ¼»¯½çÃæ¡¢TCP Á¬½Ó¡¢×ùÎ»°´Å¥ ====================
+// ==================== æ„é€ å‡½æ•°ï¼šåˆå§‹åŒ–ç•Œé¢ã€TCP è¿æ¥ã€åº§ä½æŒ‰é’® ====================
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -15,7 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     orderlist = nullptr;
 
-    // ==================== TCP Á¬½Ó·şÎñÆ÷ ====================
+    // ==================== TCP è¿æ¥æœåŠ¡å™¨ ====================
     tcpSocket = new QTcpSocket;
     tcpSocket->connectToHost(QHostAddress("192.168.61.143"), 8888);
     connect(tcpSocket, &QTcpSocket::connected, this, &MainWindow::onConnectedSlot);
@@ -23,12 +23,12 @@ MainWindow::MainWindow(QWidget *parent)
             this, &MainWindow::onErrorSlot);
     connect(tcpSocket, &QTcpSocket::readyRead, this, &MainWindow::onRecvDataSlot);
 
-    // ==================== µÇÂ¼Ò³Ãæ ====================
+    // ==================== ç™»å½•é¡µé¢ ====================
     loginPage = new LogPage(this);
     loginPage->show();
     this->hide();
 
-    // ==================== ×ùÎ»°´Å¥°ó¶¨ ====================
+    // ==================== åº§ä½æŒ‰é’®ç»‘å®š ====================
     for(int i = 1; i <= 16; i++)
     {
         QPushButton *btn = findChild<QPushButton*>(QString("pushButton_%1").arg(i));
@@ -37,28 +37,28 @@ MainWindow::MainWindow(QWidget *parent)
             connect(btn, &QPushButton::clicked, this, [=]() {
                 QString msg = QString("ADMIN_TOGGLE_SEAT|%1\n").arg(i);
                 tcpSocket->write(msg.toUtf8());
-                qDebug() << "·¢ËÍÇĞ»»×ùÎ»:" << msg;
+                qDebug() << "å‘é€åˆ‡æ¢åº§ä½:" << msg;
             });
         }
     }
 }
 
-// ==================== Îö¹¹º¯Êı ====================
+// ==================== ææ„å‡½æ•° ====================
 
 MainWindow::~MainWindow()
 {
     delete ui;
 }
 
-// ==================== TCP Á¬½Ó»Øµ÷ ====================
+// ==================== TCP è¿æ¥å›è°ƒ ====================
 
 void MainWindow::onErrorSlot()
 {
-    qDebug() << "TCPÁ¬½ÓÊ§°Ü:" << tcpSocket->errorString();
-    EazeMessbox(QString("Á¬½Ó·şÎñÆ÷Ê§°Ü£º%1").arg(tcpSocket->errorString()), false, "");
+    qDebug() << "TCPè¿æ¥å¤±è´¥:" << tcpSocket->errorString();
+    EazeMessbox(QString("è¿æ¥æœåŠ¡å™¨å¤±è´¥ï¼š%1").arg(tcpSocket->errorString()), false, "");
 }
 
 void MainWindow::onConnectedSlot()
 {
-    qDebug() << "TCPÁ¬½Ó³É¹¦£¬µÈ´ıµÇÂ¼";
+    qDebug() << "TCPè¿æ¥æˆåŠŸï¼Œç­‰å¾…ç™»å½•";
 }

@@ -1,0 +1,26 @@
+# Qt build outputs
+build/
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Qt Creator generated
+*.pro.user
+*.pro.user.*
+.qt/
+moc_*
+ui_*
+qrc_*
+Makefile
+Makefile.*
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+Thumbs.db
+.DS_Store

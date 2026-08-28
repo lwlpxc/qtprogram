@@ -12,4 +12,8 @@ extern QSqlQuery query;
 
 // 初始化全局数据库（在 mySql.cpp 中实现，main 里调用一次）
 bool initDatabase(const QString& dbPath);
+
+// 创建数据表并初始化默认数据（建表：addmenu/ordermenu/seatinfo/accpass；
+// 默认管理员账号、16 个座位），在 mainwindow 构造函数中调用一次
+void initTables();
 #endif // MYSQL_H

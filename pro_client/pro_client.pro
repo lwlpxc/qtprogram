@@ -18,7 +18,8 @@ DEFINES += QT_DEPRECATED_WARNINGS
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
-    mySql.cpp
+    mySql.cpp \
+    servermsg.cpp
 
 HEADERS += \
     mainwindow.h \

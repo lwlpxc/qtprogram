@@ -8,6 +8,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QHostAddress>
+#include <QStringList>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -30,6 +31,22 @@ public slots:
 private:
     Ui::MainWindow *ui;
     void mainWindowInit();
+
+    // ===== 消息处理子函数（实现见 servermsg.cpp）=====
+    // serverMenu 只负责按指令分发，每个指令由对应的 handle 函数处理
+    void handleAdminLogin(const QStringList &parts, QTcpSocket *senderClient);
+    void handleAdminReg(const QStringList &parts, QTcpSocket *senderClient);
+    void handleMenuUpdatePrice(const QStringList &parts, QTcpSocket *senderClient);
+    void handleMenuAddDish(const QStringList &parts, QTcpSocket *senderClient);
+    void handleMenuDelDish(const QStringList &parts, QTcpSocket *senderClient);
+    void handleMenuUpdateNumber(const QStringList &parts, QTcpSocket *senderClient);
+    void handleCustomerGetMenu(const QStringList &parts, QTcpSocket *senderClient);
+    void handleCustomerAddOrder(const QStringList &parts, QTcpSocket *senderClient);
+    void handleCustomerDelOrder(const QStringList &parts, QTcpSocket *senderClient);
+    void handleCustomerFinishOrder(const QStringList &parts, QTcpSocket *senderClient);
+    void handleAdminLookOrder(const QStringList &parts, QTcpSocket *senderClient);
+    void handleSeatInfo(const QStringList &parts, QTcpSocket *senderClient);
+    void handleSeatToggle(const QStringList &parts, QTcpSocket *senderClient);
 
     //全局容器记录目前座位已经坐人的情况
     std::vector<int> customNumber;

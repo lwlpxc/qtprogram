@@ -1,7 +1,13 @@
 ﻿#include "mainwindow.h"
+#include "addmenu.h"
+#include "logpage.h"
+#include <QDebug>
+#include <QStringList>
 
 // ==================== 接收服务器消息处理函数 ====================
-// 本函数是 MainWindow 的槽函数（slot），一般绑定到 tcpSocket 的 readyRead 信号。
+// 本文件集中管理 MainWindow 的服务器消息接收与处理逻辑：
+//   - onRecvDataSlot()  读取 TCP 数据、按协议解析并分发各指令
+// 该函数是 MainWindow 的槽函数（slot），绑定到 tcpSocket 的 readyRead 信号。
 // 每当服务器通过 TCP 连接向本客户端发送数据时，该函数都会被自动触发调用。
 // 它的职责是：读取服务器下发的数据 -> 解析出每一条消息 -> 根据消息中的
 // 指令名称（cmd）执行对应的业务逻辑（登录/注册响应、菜单设置、座位状态更新等）。
@@ -21,7 +27,7 @@ void MainWindow::onRecvDataSlot()
     {
         if(line.isEmpty()) continue;   // 跳过空行（比如末尾多余的 \n 产生的空串）
 
-        // 若点餐子窗口（orderlist）已经创建并打开，
+        // 若订单子窗口（orderlist）已经创建并打开，
         // 则把这一行原始消息也转发给它，让子窗口同步处理该消息
         if(orderlist)
             orderlist->onServerMessage(line);
@@ -39,7 +45,7 @@ void MainWindow::onRecvDataSlot()
             // 登录成功：隐藏登录页面，显示主窗口（管理员主页面）
             this->show();
             loginPage->hide();
-            qDebug() << "登录成功，切换到管理员页面";
+            qDebug() << "登录成功，进入管理员页面";
         }
         else if(cmd == "LOGIN_FAIL")
         {
@@ -60,14 +66,14 @@ void MainWindow::onRecvDataSlot()
             else if(reason == "empty")
                 EazeMessbox("注册失败", true, "账号或密码不能为空");
             else
-                EazeMessbox("注册失败", true, "未知原因");
+                EazeMessbox("注册失败", true, "未知错误");
         }
 
         // ==================== 二、菜单相关指令 ====================
 
         else if(cmd == "MENU_SET")
         {
-            // 服务器推送一条菜品信息：菜品名|数量|价格
+            // 服务器推送一条菜品信息：菜名|库存|价格
             // 将这条菜品添加到菜单列表中（如表格控件）进行显示
             if(parts.size() >= 4)
             {
@@ -76,15 +82,15 @@ void MainWindow::onRecvDataSlot()
         }
         else if(cmd == "MENU_LAST")
         {
-            // 菜单数据全部上传完毕（最后一条标志消息）：
-            // 清理临时占位的数据行，并启用"删除选中产品"按钮
+            // 菜单数据发送完毕（最后一条标志消息）：
+            // 清理临时占位的数据行，并启用"删除选中菜品"按钮
             delDishItem();
         }
         else if(cmd == "MENU_UPDATE")
         {
-            // 菜品广播实时更新：菜品名|新数量|价格
-            // 服务器告知某个菜品的最新数量，这里在本地菜单列表中
-            // 查找同名的菜品项，并同步更新它对应的数量显示控件
+            // 菜品广播实时更新：菜名|新库存|价格
+            // 服务器告知某个菜品的最新库存，这里在本地菜单列表中
+            // 查找同名的菜品项，并同步更新它对应的库存显示控件
             if(parts.size() >= 3)
             {
                 QString dishName = parts.at(1);
@@ -95,7 +101,7 @@ void MainWindow::onRecvDataSlot()
                     {
                         // 更新该菜品对应的数量选择控件（如 QSpinBox）
                         val.countSpin->setValue(newNumber);
-                        qDebug() << "同步菜品:" << dishName << newNumber;
+                        qDebug() << "已同步库存:" << dishName << newNumber;
                         break;   // 已找到目标菜品，立即退出循环，避免重复遍历
                     }
                 }

@@ -71,7 +71,7 @@ MainWindow::MainWindow(QWidget *parent)
     // ===================== TCP 服务器启动 =====================
 
     tcpServer = new QTcpServer;
-    tcpServer->listen(QHostAddress("192.168.61.143"), 8888);
+    tcpServer->listen(QHostAddress("192.168.61.118"), 8888);
     connect(tcpServer, &QTcpServer::newConnection, this, &MainWindow::onRecvNewClientSlot);
 }
 

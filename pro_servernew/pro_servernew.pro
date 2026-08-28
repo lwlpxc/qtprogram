@@ -20,7 +20,8 @@ SOURCES += \
     logpage.cpp \
     main.cpp \
     mainwindow.cpp \
-    mySql.cpp
+    messagemanager.cpp \
+    tcpmanager.cpp
 
 HEADERS += \
     addmenu.h \

@@ -39,6 +39,8 @@ private:
     QListWidget *orderListWidget;    // �����б��ؼ�
     QTcpSocket *tcpSocket;          // ����������
 
+    void initTcpConnection();       // 初始化 TCP 连接（实现见 tcpmanager.cpp）
+
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
